@@ -1,65 +1,42 @@
 # Content Studio
 
-Herramienta (un solo archivo, `index.html`) para producir el
-contenido de Instagram de un lugar: cargás el perfil, las fotos y el logo, y
-la app te devuelve las fotos con marca de agua más el texto listo para
-publicar (caption, stories, bio, etc.).
+[English](README.md) · [Español](README.es.md)
 
-Corre 100% en el navegador. Los lugares, fotos y ajustes se guardan en el
-propio equipo (IndexedDB + `localStorage`), no hay backend.
+Venues and small agencies produce Instagram content ad hoc, repeating formats and losing ideas between chats and notes. Content Studio turns a venue's profile, photos and logo into watermarked images and ready-to-publish copy in one place. It is designed for venues, social media managers and agencies that handle several accounts and need consistent output. You create a venue, upload assets, analyze IG reference screenshots, choose content type and language, then export captions, stories, bios and processed photos. Everything runs locally in a single `index.html` with IndexedDB and localStorage, with optional Gemini or LM Studio integration for copywriting.
 
-## Flujo de trabajo
+## Workflow
 
-Cada **lugar** es un cliente/proyecto con su propio recorrido de 6 pasos:
+| Step | What it does |
+| --- | --- |
+| Profile | Venue name, Instagram handle and reference data |
+| Photos | Upload, upscale and convert to JPEG |
+| Watermark | Overlay the logo with configurable position, margin and opacity |
+| IG references | Analyze Instagram screenshots and infer the visual style |
+| Generate | Write copy from everything collected above |
+| Export | Processed photos, post template and final text |
 
-| Paso | Qué hace |
-|---|---|
-| Perfil | Nombre del lugar, @ de Instagram y datos de referencia |
-| Fotos | Carga de fotos, mejora/upscale y conversión a JPEG |
-| Marca de agua | Superpone el logo (posición, margen y opacidad configurables) |
-| Referencias IG | Analiza capturas de Instagram del lugar y deduce su estilo visual |
-| Generar contenido | Redacta el texto a partir de todo lo anterior |
-| Exportar | Fotos procesadas, plantilla de post y texto final |
+## Usage
 
-## Cómo usarlo
-
-Abrí `index.html` con doble clic (funciona desde `file://`) o servilo local:
+Open `index.html` with a double click (it works from `file://`) or serve it locally:
 
 ```bash
 python3 -m http.server
 # http://localhost:8000
 ```
 
-1. Creá un lugar en la barra lateral.
-2. Completá el perfil, cargá fotos y el logo.
-3. Aplicá la marca de agua y sumá capturas de referencia de IG.
-4. Elegí el tipo de contenido e idioma, generá y copiá/exportá el resultado.
+1. Create a venue in the sidebar.
+2. Fill the profile and upload photos and logo.
+3. Apply the watermark and add reference IG screenshots.
+4. Pick content type and language, generate, then copy or export the result.
 
-## Tipos de contenido
+Content types: IG caption · story ideas · profile bio · about us · mission and values · volunteer call. Available in Portuguese, Spanish and English.
 
-Caption de IG · Ideas de stories · Bio de perfil · Sobre nosotros · Misión y
-valores · Llamado a voluntarios. En portugués, español o inglés.
+## AI (optional)
 
-## IA (opcional)
+Settings allows connecting Gemini or a local LM Studio instance to write the copy. Without it, the app still organizes assets and exports a manual-ready template.
 
-En Ajustes podés conectar:
+## Storage
 
-- **Google Gemini** (API key propia) para visión + redacción.
-- **LM Studio** u otro backend local compatible con `/chat/completions`.
+Venues, photos and settings stay on the device via IndexedDB and localStorage. There is no backend and no account.
 
-Las claves quedan solo en el navegador (`localStorage`). El paso de
-referencias usa la visión del modelo sobre las capturas de Instagram; el
-resto lo usa para redactar el contenido.
-
-## Exportación
-
-- Fotos con marca de agua listas para descargar.
-- Plantilla de post (1080×1080, story 1080×1920 o feed 1080×1350) con
-  tipografía, titular y color elegibles.
-- Todo el texto generado, con botón **Copiar todo**.
-
-## Archivos
-
-| Archivo | Qué hace |
-|---|---|
-| `index.html` | Toda la app: estructura, estilos y lógica |
+[Leer en español](README.es.md)
